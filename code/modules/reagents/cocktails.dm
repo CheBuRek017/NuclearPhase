@@ -577,3 +577,11 @@
 		/decl/material/liquid/nutriment/sugar =  1,
 		/decl/material/liquid/drink/syrup/mint = 1
 	)
+
+/decl/cocktail/red_winter
+	name = "Red Winter"
+	description = "A local Lumiron cocktail. Bitter cabernet with out-of-place cream on top. The top is so disgusting that the wine tastes better after you take it off."
+	ratios = list(
+		/decl/material/liquid/ethanol/wine =  		9,
+		/decl/material/liquid/drink/milk/cream =    1
+	)
