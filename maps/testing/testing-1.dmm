@@ -1013,16 +1013,6 @@
 /area/hallway)
 "DA" = (
 /obj/structure/table/steel_reinforced,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
-/obj/item/ammo_magazine/c6p8x51/fmj,
 /turf/simulated/floor/tiled/monotile,
 /area/hallway)
 "DG" = (

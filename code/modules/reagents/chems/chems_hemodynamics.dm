@@ -26,9 +26,12 @@
 		ADJ_STATUS(H, STAT_ASLEEP, removed * -10)
 		SET_STATUS_MAX(H, STAT_JITTER, removed * 1000)
 	if(heart)
-		heart.stability_modifiers[name] = removed * 3000
 		heart.bpm_modifiers[name] = removed * 3900
 		heart.cardiac_output_modifiers[name] = 1 + removed * 5.7
+		if(removed > 0.025)
+			heart.stability_modifiers[name] = (removed-0.02) * -3000
+		else
+			heart.stability_modifiers[name] = removed * 3000
 
 /decl/material/liquid/adrenaline/affect_overdose(var/mob/living/carbon/human/H, datum/reagents/holder)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
@@ -61,37 +64,41 @@
 /decl/material/liquid/atropine
 	name = "atropine"
 	lore_text = "Rapidly increases BPM."
-	mechanics_text = "Rapidly increases BPM."
+	mechanics_text = "Rapidly increases BPM. Can cause vomiting in high doses."
 	taste_description = "rush"
 	color = "#ce3f2c"
 	scannable = 1
 	overdose = 5
-	metabolism = 0.01
+	metabolism = REM*0.1
 	value = 1.5
 	uid = "chem_atropine"
 	drug_category = DRUG_CATEGORY_RESUSCITATION
 
 /decl/material/liquid/atropine/affect_blood(var/mob/living/carbon/human/H, var/removed, var/datum/reagents/holder) //UNCONFIRMED VALUES
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
-	heart.bpm_modifiers[name] = removed * 4000
+	heart.bpm_modifiers[name] = removed * 40000
+	if(removed > 0.001 && prob(removed*1000))
+		H.vomit()
 
 /decl/material/liquid/dopamine
 	name = "dopamine"
-	lore_text = "Increases cardiac output."
+	lore_text = "Increases cardiac output. Causes headaches in high doses."
 	color = "#ffd448"
 	scannable = 1
 	overdose = 8
-	metabolism = REM * 2
+	metabolism = REM
 	uid = "chem_dopamine"
 	drug_category = DRUG_CATEGORY_RESUSCITATION
 
 /decl/material/liquid/dopamine/affect_blood(var/mob/living/carbon/human/H, removed, datum/reagents/holder)
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
-	heart.cardiac_output_modifiers[name] = 1 + removed * 3
+	heart.cardiac_output_modifiers[name] = 1 + removed * 6
+	if(removed > 0.01 && prob(10))
+		H.custom_pain("Your head [pick("pounds", "hurts", "throbs")].", removed*5000, affecting = GET_EXTERNAL_ORGAN(H, BP_HEAD))
 
 /decl/material/liquid/nitroglycerin
 	name = "nitroglycerin"
-	lore_text = "Reduces cardiac output, increases heart oxygen uptake."
+	lore_text = "Reduces cardiac output, increases heart oxygen uptake. Causes headaches in high doses."
 	taste_description = "oil"
 	color = "#ceb02c"
 	scannable = 1
@@ -105,6 +112,8 @@
 	var/obj/item/organ/internal/heart/heart = GET_INTERNAL_ORGAN(H, BP_HEART)
 	heart.cardiac_output_modifiers[name] = 1 - removed * 3
 	heart.oxygen_deprivation = max(0, heart.oxygen_deprivation - removed * 5)
+	if(removed > 0.1 && prob(10))
+		H.custom_pain("Your head [pick("pounds", "hurts", "throbs")].", removed*500, affecting = GET_EXTERNAL_ORGAN(H, BP_HEAD))
 
 /decl/material/solid/metoprolol
 	name = "metoprolol"

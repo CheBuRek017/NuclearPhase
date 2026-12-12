@@ -330,6 +330,9 @@
 	if(user.is_holding_offhand(src) && can_split())
 		var/N = tgui_input_number(user, "How many stacks of [src] would you like to split off?", "Split stacks", 1, timeout = 20 SECONDS)
 		if(N)
+			if(N*singular_weight > user.pickup_capacity*3)
+				to_chat(user, SPAN_WARNING("It's too heavy for you to lift. The max amount you can pick up is [floor((user.pickup_capacity*3)/singular_weight)]."))
+				return FALSE
 			var/obj/item/stack/F = src.split(N)
 			if (F)
 				user.put_in_hands(F)
@@ -346,6 +349,9 @@
 	if(can_split())
 		var/N = tgui_input_number(user, "How many stacks of [src] would you like to split off?", "Split stacks", 1, timeout = 20 SECONDS)
 		if(N)
+			if(N*singular_weight > user.pickup_capacity*3)
+				to_chat(user, SPAN_WARNING("It's too heavy for you to lift. The max amount you can pick up is [floor((user.pickup_capacity*3)/singular_weight)]."))
+				return FALSE
 			var/obj/item/stack/F = src.split(N)
 			if (F)
 				user.put_in_hands(F)
