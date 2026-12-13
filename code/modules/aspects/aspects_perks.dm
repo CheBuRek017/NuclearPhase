@@ -57,14 +57,26 @@
 	name = "Nicotine Addiction"
 	desc = "You are addicted to nicotine."
 
+/decl/aspect/perk/negative/addiction/nicotine/apply(mob/living/carbon/human/holder)
+	. = ..()
+	holder.add_mood(/datum/mood/addiction/nicotine)
+
 /decl/aspect/perk/negative/addiction/caffeine
 	name = "Caffeine Addiction"
 	desc = "You are addicted to caffeine."
+
+/decl/aspect/perk/negative/addiction/caffeine/apply(mob/living/carbon/human/holder)
+	. = ..()
+	holder.add_mood(/datum/mood/addiction/caffeine)
 
 /decl/aspect/perk/negative/addiction/opioid
 	name = "Opioid Addiction"
 	desc = "You are addicted to opioids."
 	aspect_cost = -2
+
+/decl/aspect/perk/negative/addiction/opioid/apply(mob/living/carbon/human/holder)
+	. = ..()
+	holder.add_mood(/datum/mood/addiction/opioid)
 
 /decl/aspect/perk/neutral/engineer_master
 	name = "Master Engineer"

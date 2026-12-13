@@ -431,6 +431,7 @@
 #include "code\datums\licences\license.dm"
 #include "code\datums\mind\memory.dm"
 #include "code\datums\mind\mind.dm"
+#include "code\datums\moods\addiction.dm"
 #include "code\datums\moods\generic.dm"
 #include "code\datums\moods\psychopathy.dm"
 #include "code\datums\moods\weather.dm"
