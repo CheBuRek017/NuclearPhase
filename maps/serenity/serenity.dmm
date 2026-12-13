@@ -40203,8 +40203,12 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor)
 "ttr" = (
-/obj/machinery/light/small{
-	dir = 1
+/obj/structure/table/steel,
+/obj/item/storage/box/bodybags,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/item_spawner{
+	name = "Trash Bag";
+	spawn_paths = /obj/item/storage/bag/trash
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/annex)
@@ -44180,20 +44184,10 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/labs/bottom)
 "vlK" = (
-/obj/structure/table/steel,
-/obj/item/storage/box/bodybags,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/item_spawner{
-	name = "Trash Bag";
-	spawn_paths = /obj/item/storage/bag/trash
-	},
-/obj/effect/item_spawner{
-	name = "Trash Bag";
-	spawn_paths = /obj/item/storage/bag/trash
-	},
-/obj/effect/item_spawner{
-	name = "Trash Bag";
-	spawn_paths = /obj/item/storage/bag/trash
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/annex)
