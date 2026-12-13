@@ -52,7 +52,8 @@
 		"blood_DNA" =    dna?.unique_enzymes,
 		"blood_color" = species.get_blood_color(src),
 		"blood_type" =   dna?.b_type,
-		"trace_chem" = null
+		"trace_chem" = null,
+		"srec_dose" = srec_dose
 	))
 
 //Makes a blood drop, leaking amt units of blood from the mob
@@ -104,6 +105,8 @@
 							SET_STATUS_MAX(H, STAT_BLURRY, 10)
 							SET_STATUS_MAX(H, STAT_BLIND, 5)
 							to_chat(H, "<span class='danger'>You are blinded by a spray of blood!</span>")
+							if(srec_dose)
+								H.srec_dose += 1
 						else
 							to_chat(H, "<span class='danger'>You are hit by a spray of blood!</span>")
 						hit_mob = TRUE
@@ -164,6 +167,9 @@
 	var/chems = LAZYACCESS(injected_data, "trace_chem")
 	for(var/C in chems)
 		src.reagents.add_reagent(C, (text2num(chems[C]) / species.blood_volume) * amount)//adds trace chemicals to owner's blood
+	var/srec = LAZYACCESS(injected_data, "srec_dose")
+	if(srec)
+		srec_dose += srec * 0.0005 * amount
 
 //Transfers blood from reagents to vessel, respecting blood types compatability.
 /mob/living/carbon/human/inject_blood(var/amount, var/datum/reagents/donor)
@@ -208,6 +214,7 @@
 	data["trace_chem"] = temp_chem
 	data["dose_chem"] = chem_doses ? chem_doses.Copy() : list()
 	data["blood_color"] = species.get_blood_color(src)
+	data["srec_dose"] = srec_dose
 	return data
 
 /proc/blood_splatter(var/target, var/source, var/large, var/spray_dir)
