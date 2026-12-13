@@ -8,6 +8,9 @@
 
 /obj/machinery/medical_scanner/handle_mouse_drop(atom/over, mob/user)
 	if(ishuman(over))
+		if(!user.skill_check(SKILL_MEDICAL, SKILL_ADEPT))
+			to_chat(user, SPAN_WARNING("You don't know how to use this!"))
+			return
 		analyze(over, user)
 		return TRUE
 	. = ..()

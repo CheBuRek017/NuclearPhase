@@ -49,7 +49,8 @@
 
 /decl/material/liquid/antibiotics/ceftriaxone/affect_blood(mob/living/M, removed, datum/reagents/holder)
 	. = ..()
-	M.adjustToxLoss(10*removed)
+	M.add_chemical_effect(CE_TOXIN, 1) // so you can't regen it
+	M.adjustToxLoss(330*removed)
 
 /decl/material/liquid/antibiotics/ceftriaxone/affect_overdose(mob/living/carbon/human/H, datum/reagents/holder)
 	. = ..()

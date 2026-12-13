@@ -191,6 +191,10 @@
 		return
 	if(our_furnace.use_power == POWER_USE_ACTIVE)
 		return
+	if(our_furnace.connected_canister && istype(dropping, /obj/item/stack/material))
+		our_furnace.add_mat_stack(dropping)
+		playsound(src, 'sound/effects/bamf.ogg', 50)
+		return
 	if(our_furnace.connected_canister)
 		visible_message("[user] disconnects the canister from \the [src].")
 		playsound(src, 'sound/machines/podopen.ogg', 50)

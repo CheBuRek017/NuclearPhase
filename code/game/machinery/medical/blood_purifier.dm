@@ -19,4 +19,4 @@
 
 /obj/machinery/medical/blood_purifier/Process()
 	. = ..()
-	connected.bloodstr.remove_any(1)
+	connected.bloodstr.remove_any(connected.bloodstr.total_volume*0.01)

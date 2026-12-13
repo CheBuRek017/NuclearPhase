@@ -37,7 +37,8 @@
 
 /obj/machinery/medical/blood_oxygenator/Process()
 	. = ..()
-	connected.add_mcv += set_mcv * 0.5
+	var/mcv_cap = connected.get_blood_volume_hemo() * 7000
+	connected.add_mcv += min(set_mcv * 0.5, mcv_cap)
 	playsound(src, 'sound/machines/pump.ogg', 25)
 
 	var/toxicloss = 0.01

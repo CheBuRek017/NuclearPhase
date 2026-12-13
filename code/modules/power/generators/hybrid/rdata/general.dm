@@ -41,6 +41,7 @@
 		"energy_rate" = round(rcore.energy_rate_lerp, 0.01),
 		"xray_flux" = round(rcore.xray_flux, 0.01),
 		"radiation" = round(rcore.last_radiation * 0.01),
+		"chamber_mass" = core_air.get_mass(),
 		"chamber_temperature" = core_air.temperature,
 		"containment_consumption" = round(rcore.field_power_consumption),
 		"containment_temperature" = round(rcore.shield_temperature),

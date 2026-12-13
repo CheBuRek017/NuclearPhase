@@ -33,7 +33,7 @@
 			nmax_value = 480
 		if("ml/hour")
 			nmax_value = 7200
-	var/new_transfer_amount = tgui_input_number(usr, "Select transfer volume in [transfer_mode].", "IV Pump Configuration", transfer_amount, min_value = 0.01, max_value = nmax_value, round_value = FALSE)
+	var/new_transfer_amount = tgui_input_number(usr, "Select transfer volume in [transfer_mode].", "IV Pump Configuration", transfer_amount*0.5, min_value = 0.01, max_value = nmax_value, round_value = FALSE)
 
 	//we need to convert the given value into ml/tick
 	switch(transfer_mode)
@@ -213,8 +213,16 @@
 	if (distance >= 2)
 		return
 
+	var/actual_transfer_amount
+	switch(transfer_mode)
+		if("ml/sec")
+			actual_transfer_amount = transfer_amount * 0.5
+		if("ml/min")
+			actual_transfer_amount = transfer_amount * 30
+		if("ml/hour")
+			actual_transfer_amount = transfer_amount * 1800
 	to_chat(user, "The IV drip is [mode ? "injecting" : "taking blood"].")
-	to_chat(user, "It is set to transfer [transfer_amount]u of chemicals per cycle.")
+	to_chat(user, "It is set to inject [actual_transfer_amount][transfer_mode].")
 
 	if(beaker)
 		if(beaker.reagents && beaker.reagents.total_volume)

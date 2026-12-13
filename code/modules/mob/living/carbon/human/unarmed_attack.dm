@@ -180,6 +180,11 @@ var/global/list/sparring_attack_cache = list()
 		return 0 //how do you bite yourself in the head?
 	return 1
 
+/decl/natural_attack/bite/apply_effects(mob/living/carbon/human/user, mob/living/carbon/human/target, attack_damage, zone)
+	. = ..()
+	if(user.srec_dose && prob(50))
+		target.srec_dose += 1
+
 /decl/natural_attack/punch
 	name = "punch"
 	attack_verb = list("punched")

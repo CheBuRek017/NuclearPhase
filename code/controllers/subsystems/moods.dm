@@ -1,7 +1,7 @@
 #define MOOD_DIFFICULTY_EASY "easy"
 #define MOOD_DIFFICULTY_MEDIUM "medium"
 #define MOOD_DIFFICULTY_HARD "hard"
-#define MOOD_DIFFICULTY_UNBELIVEABLE "unbeliveable"
+#define MOOD_DIFFICULTY_UNBELIVEABLE "unbelievable"
 SUBSYSTEM_DEF(moods)
 	name = "Moods"
 	init_order = SS_INIT_MISC_LATE
@@ -52,8 +52,7 @@ SUBSYSTEM_DEF(moods)
 
 /datum/controller/subsystem/moods/proc/process_moods()
 	for(var/datum/mood/mood in moods)
-		if(prob(5)) // give some anarchy to it
-			mood.affect()
+		mood.affect()
 
 /datum/controller/subsystem/moods/proc/call_mood_event(var/eventname, var/list/args_, var/list/HM)
 	if(!initialized)

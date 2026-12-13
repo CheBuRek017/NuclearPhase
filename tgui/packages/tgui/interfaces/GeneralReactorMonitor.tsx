@@ -26,6 +26,7 @@ type InputData = {
   energy_rate: number;
   xray_flux: number;
   radiation: number;
+  chamber_mass: number;
   chamber_temperature: number;
   containment_consumption: number;
   containment_temperature: number;
@@ -36,7 +37,7 @@ type InputData = {
 }
 
 export const GeneralReactorMonitor = (props: any, context: any) => {
-  const { act, data } = useBackend<InputData>(context);
+  const { act, data } = useBackend<InputData>();
   const gasMaxAmount = Math.max(1, ...data.gases.map((Gas) => Gas.amount));
   return (
     <Window width = {800} height = {530} theme="ntos">
@@ -87,6 +88,9 @@ export const GeneralReactorMonitor = (props: any, context: any) => {
                 <LabeledList.Item label = "XRay Flux">
                   {data.xray_flux}
                 </LabeledList.Item>
+                <LabeledList.Item label = "Chamber Mass">
+                  {(data.chamber_mass>9999) ? "HIGH" : <Box>{Math.round(data.chamber_mass*1000000)}mg</Box>}
+                </LabeledList.Item>
                 <LabeledList.Item label = "Chamber Temperature">
                   {formatSiUnit(data.chamber_temperature, 1, "K")}
                 </LabeledList.Item>
@@ -94,16 +98,16 @@ export const GeneralReactorMonitor = (props: any, context: any) => {
             </Section>
             <Section title = " Containment Data">
               <LabeledList>
-                <LabeledList.Item label = "Shield Power Consumption">
+                <LabeledList.Item label = "Magnet Power Consumption">
                   {formatSiUnit(data.containment_consumption, 1, "W")}
                 </LabeledList.Item>
-                <LabeledList.Item label = "Shield Temperature">
+                <LabeledList.Item label = "Magnet Temperature">
                   {data.containment_temperature}K
                 </LabeledList.Item>
-                <LabeledList.Item label = "Shield Battery Charge">
+                <LabeledList.Item label = "Magnet Battery Charge">
                   {data.containment_charge}%
                 </LabeledList.Item>
-                <LabeledList.Item label = "Shield Internal Volume">
+                <LabeledList.Item label = "Chamber Internal Volume">
                   {data.containment_volume}m3
                 </LabeledList.Item>
                 <LabeledList.Item label = "Moderator Position">

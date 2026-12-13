@@ -106,7 +106,7 @@
 				if(W.wound_type == WOUND_TYPE_STITCHABLE)
 					to_chat(user, SPAN_WARNING("\The [W.desc] is too messed up to be bandaged!"))
 					break
-				if(!do_mob(user, M, W.damage/5))
+				if(!do_mob(user, M, W.damage))
 					to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
 					break
 
@@ -191,7 +191,7 @@
 				if(W.wound_type != WOUND_TYPE_DEEP)
 					to_chat(user, SPAN_WARNING("\The [W.desc] does not require packing!"))
 					continue
-				if(!do_mob(user, M, W.damage/5 * packing_speed))
+				if(!do_mob(user, M, W.damage * packing_speed))
 					to_chat(user, SPAN_NOTICE("You must stand still to pack wounds."))
 					break
 				user.visible_message(SPAN_NOTICE("\The [user] packs the [W.desc] with [src]."), \
@@ -265,7 +265,7 @@
 			user.visible_message(SPAN_NOTICE("\The [user] starts salving wounds on [M]'s [affecting.name]."), \
 					             SPAN_NOTICE("You start salving the wounds on [M]'s [affecting.name].") )
 			playsound(src, pick(apply_sounds), 25)
-			if(!do_mob(user, M, 10))
+			if(!do_mob(user, M, 20))
 				to_chat(user, SPAN_NOTICE("You must stand still to salve wounds."))
 				return 1
 			user.visible_message(SPAN_NOTICE("[user] salved wounds on [M]'s [affecting.name]."), \
@@ -304,7 +304,7 @@
 					continue
 				if(used == amount)
 					break
-				if(!do_mob(user, M, W.damage/5))
+				if(!do_mob(user, M, W.damage/2))
 					to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
 					break
 				if (W.current_stage <= W.max_bleeding_stage)
