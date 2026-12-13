@@ -280,7 +280,8 @@
 	log_and_message_admins("Gas pipe rupture.", location = get_turf(src))
 	leaking = TRUE
 
-	var/pressure = parent.air.return_pressure()
+	var/datum/gas_mixture/parent_mix = parent.air
+	var/pressure = parent_mix.return_pressure()
 	if(pressure < ONE_ATMOSPHERE * 5)
 		qdel(src)
 		return
@@ -288,13 +289,13 @@
 	for(var/dir in cardinal)
 		var/turf/T = get_step(src, dir)
 		var/obj/machinery/atmospherics/pipe/simple/neighbor = locate() in T
-		if(!neighbor || neighbor.leaking)
+		if(!neighbor || neighbor.leaking || (neighbor.parent != parent))
 			continue
 		if(prob((2*sqrt(pressure))/iterations))
 			neighbor.burst(iterations + 1)
 
 	var/turf/our_turf = get_turf(src)
-	cell_explosion(our_turf, sqrt(pressure), temperature = parent.air.temperature)
+	cell_explosion(our_turf, sqrt(pressure) * (parent_mix.gas_moles / parent_mix.total_moles), temperature = parent.air.temperature)
 
 	qdel(src)
 
