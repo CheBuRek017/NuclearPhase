@@ -1744,6 +1744,9 @@
 	dir = 8;
 	layer = 2
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/carpet/blue,
 /area/serenity/shelter/admin/head_hall)
 "aSZ" = (
@@ -3330,15 +3333,14 @@
 /turf/simulated/wall/concrete/nano,
 /area/serenity/maintenance/sublevel_one)
 "bHU" = (
-/obj/structure/door/sliding{
-	dir = 8;
-	lock_data = list("ACCESS_ENGINEERING");
-	lock_type = /datum/lock/id_card;
-	req_access = list("ACCESS_SECURITY")
-	},
 /obj/effect/floor_decal/borderfloorblack{
 	alpha = 255;
 	dir = 8
+	},
+/obj/structure/door/sliding{
+	dir = 8;
+	lock_data = list("ACCESS_SECURITY");
+	lock_type = /datum/lock/id_card
 	},
 /turf/simulated/floor/tiled/dark/textured,
 /area/serenity/shelter/admin/security)
@@ -12482,6 +12484,15 @@
 /obj/effect/floor_decal/corner/red/border{
 	dir = 9
 	},
+/obj/structure/closet/crate/bin,
+/obj/effect/item_spawner{
+	name = "Trash Bag";
+	spawn_paths = /obj/item/storage/bag/trash
+	},
+/obj/effect/item_spawner{
+	name = "Trash Bag";
+	spawn_paths = /obj/item/storage/bag/trash
+	},
 /turf/simulated/floor/tiled/dark/corner,
 /area/serenity/shelter/admin/security)
 "gfg" = (
@@ -21304,6 +21315,16 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/serenity/shelter/admin/annex)
+"kso" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/effect/floor_decal/spline/fancy/black{
+	dir = 1
+	},
+/obj/structure/closet/crate/trashcart,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/serenity/shelter/habitationdeck/messhall)
 "ksC" = (
 /obj/machinery/door/blast/regular/open{
 	dir = 4;
@@ -31254,6 +31275,12 @@
 /obj/machinery/communications/relay,
 /turf/simulated/floor/tiled/techfloor,
 /area/serenity/shelter/admin/servers)
+"prX" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/exterior/wall,
+/area/serenity)
 "psi" = (
 /obj/machinery/reactor_server{
 	pixel_x = -6
@@ -33462,6 +33489,13 @@
 	},
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/surgery_prep)
+"qnd" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/machinery/light,
+/turf/simulated/floor/wood/yew,
+/area/serenity/shelter/admin/head_hall)
 "qnr" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 4
@@ -38609,10 +38643,11 @@
 /turf/simulated/floor/concrete/black,
 /area/serenity/shelter/engineering/reactor)
 "sDT" = (
-/obj/structure/stairs{
-	dir = 1
+/turf/simulated/floor/tiled/dark/monotile{
+	icon = 'icons/obj/stairs.dmi';
+	dir = 1;
+	name = "stairs"
 	},
-/turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
 "sEg" = (
 /obj/structure/sealant_rack,
@@ -40317,14 +40352,14 @@
 /turf/simulated/floor/tiled/white/monotile,
 /area/serenity/shelter/medbay/floor2/icu)
 "twt" = (
-/obj/structure/door/sliding{
-	dir = 8;
-	lock_data = list("ACCESS_ENGINEERING");
-	lock_type = /datum/lock/id_card
-	},
 /obj/effect/floor_decal/borderfloorblack{
 	alpha = 255;
 	dir = 4
+	},
+/obj/structure/door/sliding{
+	dir = 8;
+	lock_data = list("ACCESS_SECURITY");
+	lock_type = /datum/lock/id_card
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/serenity/shelter/admin/security)
@@ -440320,7 +440355,7 @@ vND
 vND
 vND
 vND
-vND
+prX
 vND
 vND
 vND
@@ -442488,7 +442523,7 @@ qpz
 aLE
 fzZ
 kgP
-xOy
+kso
 sKX
 eiJ
 pps
@@ -474843,7 +474878,7 @@ yaW
 pjI
 iLO
 uqy
-uqy
+qnd
 ncz
 aCm
 beR
